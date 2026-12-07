@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b16"><title>湘西吊脚楼 · 2D数字文化展馆</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-seal">湘</span><span><b>湘西吊脚楼</b><small>2D DIGITAL HERITAGE MUSEUM</small></span></a>
+    <p class="intro">循着木纹与山水，走进湘西传统建筑的空间、技艺与生活。</p>
+    <nav class="main-nav" aria-label="展馆导航">
+      <button class="nav-item active" data-section="overview"><i>01</i><span>建筑总览</span><em>OVERVIEW</em></button>
+      <button class="nav-item" data-section="structure"><i>02</i><span>结构探索</span><em>STRUCTURE</em></button>
+      <button class="nav-item" data-section="craft"><i>03</i><span>传统构件</span><em>CRAFT</em></button>
+      <button class="nav-item" data-section="culture"><i>04</i><span>建筑文化</span><em>CULTURE</em></button>
+      <button class="nav-item" data-section="scenes"><i>05</i><span>沉浸体验</span><em>SCENES</em></button>
+      <button class="nav-item" data-section="gesture"><i>06</i><span>手势互动</span><em>GESTURE</em></button>
+    </nav>
+    <div class="side-rule"></div>
+    <div class="camera-heading"><span class="live-dot"></span> 手势交互设备 <small>CAMERA</small></div>
+    <div class="camera-box"><video id="camera" autoplay playsinline muted></video><canvas id="cameraOverlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><b>◉</b><span>摄像头尚未启动</span><small>启动后可通过手势浏览展馆</small></div><span class="camera-status" id="cameraStatus">OFFLINE</span></div>
+    <button class="primary-button" id="cameraButton">启动手势识别 <span>↗</span></button>
+    <div class="gesture-mini"><span>☝</span><div><b>1—6 指</b><small>切换六大展区</small></div><span>✊</span><div><b>握拳</b><small>重置当前画面</small></div></div>
+    <p class="privacy-note">摄像头画面仅在当前浏览器本地处理</p>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">XIANGXI · TRADITIONAL ARCHITECTURE</span><h1>木构之间 · 山水人家</h1></div><div class="top-meta"><span class="online-dot"></span><span id="stageStatus">展馆待启动</span><b>EXHIBITION 2026</b></div></header>
+    <section class="exhibit-view" id="exhibitView">
+      <div class="view-topline"><span id="sectionNumber">01 / 06</span><span id="sectionEnglish">ARCHITECTURE OVERVIEW</span><span class="ornament">✳</span></div>
+      <div class="content-area" id="contentArea">
+        <section class="exhibit-section active" data-panel="overview">
+          <div class="section-copy"><span class="gold-label">01 · 建筑总览</span><h2>依山而建<br><i>临水而居</i></h2><p>走近湘西吊脚楼，观察木构建筑如何顺应山地地形，形成独特的空间形态。</p><div class="fact-line"><b>建筑印象</b><span>架空 · 木构 · 山地聚落</span></div></div>
+          <div class="illustration-wrap" id="panSurface"><div class="illustration-art" id="illustrationArt">
+            <svg class="house-svg" viewBox="0 0 760 520" role="img" aria-label="湘西吊脚楼二维建筑插画">
+              <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9dfc8"/><stop offset="1" stop-color="#c9c0a7"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#986b43"/><stop offset="1" stop-color="#593c29"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#59634f"/><stop offset="1" stop-color="#293c32"/></linearGradient></defs>
+              <rect width="760" height="520" fill="url(#sky)"/><path d="M0 300 Q120 220 220 286 T440 260 T760 280 V520 H0Z" fill="#9da18a" opacity=".55"/><path d="M0 355 Q130 285 255 350 T510 320 T760 350 V520 H0Z" fill="#71806a" opacity=".6"/><path d="M0 410 Q180 350 330 405 T760 390 V520 H0Z" fill="#526b59" opacity=".65"/>
+              <g fill="none" stroke="#f5ecd9" stroke-width="2" opacity=".42"><path d="M35 160 Q130 90 220 150 T390 130"/><path d="M455 115 Q570 55 710 125"/><path d="M55 210 Q150 165 250 205"/></g>
+              <g id="houseDrawing" stroke="#4c3828" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M145 220 L380 85 L622 220 L595 231 L380 126 L170 238Z" fill="url(#roof)" stroke-width="6"/><path d="M380 85 L380 126" stroke="#c5a36d" stroke-width="5"/><path d="M142 219 L380 84 L626 219" fill="none" stroke="#d0b17a" stroke-width="5"/>
+                <path d="M194 222 L566 222 L566 343 L194 343Z" fill="url(#wood)" stroke-width="5"/><path d="M210 238 H550 V327 H210Z" fill="#b88958" stroke="#5d412c" stroke-width="3"/>
+                <path d="M226 244 V328 M292 240 V332 M468 240 V332 M534 244 V328" stroke="#68472e" stroke-width="9"/><path d="M210 267 H550 M210 318 H550" stroke="#6a492e" stroke-width="7"/>
+                <path d="M325 253 H430 V332 H325Z" fill="#503728" stroke-width="4"/><path d="M341 266 H414 V331 H341Z" fill="#765237" stroke="#c4a16d" stroke-width="3"/>
+                <g fill="#d6c49d" stroke="#5d412c" stroke-width="5"><rect x="245" y="255" width="42" height="43"/><rect x="475" y="255" width="42" height="43"/></g><g stroke="#725238" stroke-width="4"><path d="M266 255 V298 M245 276 H287 M496 255 V298 M475 276 H517"/></g>
+                <path d="M176 340 H584 V357 H176Z" fill="#68482f" stroke-width="4"/><path d="M181 357 L181 444 M267 357 L267 470 M352 357 L352 451 M450 357 L450 469 M550 357 L550 430" stroke="#795538" stroke-width="13"/><path d="M181 390 L267 357 M267 426 L352 390 M450 427 L550 390" fill="none" stroke="#b18350" stroke-width="7"/>
+                <path d="M152 344 H608" stroke="#d1ad74" stroke-width="8"/><path d="M152 344 V386 M608 344 V386" stroke="#69482f" stroke-width="8"/><path d="M152 366 H608" stroke="#69482f" stroke-width="5"/><path d="M174 347 V383 M210 347 V383 M246 347 V383 M282 347 V383 M318 347 V383 M354 347 V383 M390 347 V383 M426 347 V383 M462 347 V383 M498 347 V383 M534 347 V383 M570 347 V383" stroke="#9a7148" stroke-width="4"/>
+                <path d="M140 444 Q370 418 630 445" fill="none" stroke="#d9c49c" stroke-width="3" opacity=".8"/>
+              </g>
+              <g fill="#f5e9ce" stroke="#8b6c43" stroke-width="2"><circle cx="380" cy="111" r="14"/><circle cx="555" cy="280" r="13"/><circle cx="182" cy="365" r="13"/><circle cx="450" cy="414" r="13"/></g>
+              <g fill="#55412c" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle"><text x="380" y="115">1</text><text x="555" y="284">2</text><text x="182" y="369">3</text><text x="450" y="418">4</text></g>
+              <g fill="#f1e7d2" opacity=".75"><path d="M40 475 Q120 450 190 475 T340 475"/><path d="M500 485 Q600 455 730 480"/></g>
+            </svg>
+            <button class="hotspot" data-part="roof" style="left:50%;top:18%">1</button><button class="hotspot" data-part="frame" style="left:73%;top:49%">2</button><button class="hotspot" data-part="balcony" style="left:24%;top:67%">3</button><button class="hotspot" data-part="stilts" style="left:60%;top:80%">4</button>
+          </div></div>
+          <div class="part-detail" id="partDetail"><b>建筑细节导览</b><span>点击插画中的1—4号标记，查看对应构件的观察重点。</span></div><div class="art-caption">手绘式建筑立面 · 点击编号探索局部</div>
+        </section>
+        <section class="exhibit-section" data-panel="structure"><div class="section-copy"><span class="gold-label">02 · 结构探索</span><h2>木为骨架<br><i>层层相承</i></h2><p>通过平面分层示意，认识屋顶、主体木构与架空支撑之间的关系。</p><div class="layer-controls"><button class="layer-btn active" data-layer="all">整体</button><button class="layer-btn" data-layer="roof">屋顶</button><button class="layer-btn" data-layer="body">主体</button><button class="layer-btn" data-layer="stilts">支撑</button></div></div><div class="structure-card"><div class="layer-illustration" id="layerIllustration"><div class="layer-roof">屋顶层<span>坡屋面 · 出檐</span></div><div class="layer-body">主体木构<span>梁架 · 墙体 · 门窗</span></div><div class="layer-stilts">架空支撑<span>立柱 · 斜撑</span></div></div><p class="small-note">点击左侧层级按钮，突出显示对应结构层。示意图用于结构认知，具体构造因建筑而异。</p><div class="structure-detail" id="structureDetail"><b>整体结构 · 从上到下观察</b><span>屋顶承担遮蔽作用，主体木构组织室内空间，架空支撑适应坡地高差。观察时可沿着“屋面—梁柱—立柱”的顺序理解各部分如何共同组成建筑。</span></div></div></section>
+        <section class="exhibit-section" data-panel="craft"><div class="section-copy"><span class="gold-label">03 · 传统构件</span><h2>匠心入木<br><i>细节成韵</i></h2><p>从木作构件与装饰细节入手，了解传统建筑中的材料、连接与审美。</p><div class="craft-tabs"><button class="craft-tab active" data-craft="window">花窗</button><button class="craft-tab" data-craft="joint">榫卯</button><button class="craft-tab" data-craft="bracket">木构支承</button></div></div><div class="craft-display"><div class="craft-art" id="craftArt"><svg viewBox="0 0 360 300" aria-label="传统花窗二维示意"><rect x="60" y="25" width="240" height="250" rx="3" fill="#765238"/><rect x="77" y="42" width="206" height="216" fill="#d8c49e" stroke="#4b3525" stroke-width="8"/><g stroke="#765238" stroke-width="8" fill="none"><path d="M180 45 V255 M80 150 H280 M105 70 L255 230 M255 70 L105 230"/><path d="M110 45 L180 110 L250 45 M110 255 L180 190 L250 255"/></g><circle cx="180" cy="150" r="28" fill="none" stroke="#a27a49" stroke-width="7"/></svg></div><h3 id="craftTitle">花窗 · 光影与通透</h3><p id="craftDescription">木格花窗兼具采光、通风与装饰作用。不同纹样形成富有节奏的虚实关系。</p></div></section>
+        <section class="exhibit-section" data-panel="culture"><div class="section-copy"><span class="gold-label">04 · 建筑文化</span><h2>因地制宜<br><i>顺势而居</i></h2><p>山地地形、湿润气候与日常生活共同影响着地方建筑的空间组织。</p></div><div class="culture-grid"><article><b>01</b><h3>地域环境</h3><p>结合山地坡势与水系环境，理解聚落选址和建筑布局。</p></article><article><b>02</b><h3>生活空间</h3><p>从居住、交往与生产活动观察建筑空间的使用方式。</p></article><article><b>03</b><h3>营造技艺</h3><p>关注木材加工、构件连接与传统工匠经验。</p></article><article><b>04</b><h3>保护传承</h3><p>认识传统建筑记录、维护与活化利用的意义。</p></article></div><div class="culture-detail" id="cultureDetail"><b>文化探索</b><span>点击上方任一主题卡片，展开更多观察线索。</span></div></section>
+        <section class="exhibit-section" data-panel="scenes"><div class="section-copy"><span class="gold-label">05 · 沉浸体验</span><h2>山居四时<br><i>光影流转</i></h2><p>切换不同时段的平面场景，感受建筑与山水环境的氛围变化。</p><div class="scene-tabs"><button class="scene-tab active" data-scene="day">清晨</button><button class="scene-tab" data-scene="dusk">黄昏</button><button class="scene-tab" data-scene="night">夜色</button></div></div><div class="landscape-scene day" id="landscapeScene"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="river"></div><div class="scene-house">湘西山居</div><div class="scene-label" id="sceneLabel">晨光初起 · 山色清朗</div></div></section>
+        <section class="exhibit-section" data-panel="gesture"><div class="section-copy"><span class="gold-label">06 · 多模态手势互动</span><h2>以手为引<br><i>自在游观</i></h2><p>让手势成为展馆的遥控器：用手指数切换展区，用滑动手掌翻页，用拇指手势浏览细节，还能通过捏合控制插画远近。每个动作都有对应反馈。</p><button class="primary-button inline-button" id="gestureStart">启动手势识别 ↗</button><div class="gesture-feedback" id="gestureFeedback">等待识别手势…</div><div class="gesture-current" id="gestureCurrent">当前操作：等待手势输入</div></div><div class="gesture-guide"><div><b>☝</b><strong>单手1指</strong><span>建筑总览：查看建筑整体与局部标记</span></div><div><b>✌</b><strong>单手2指</strong><span>结构探索：切换屋顶、主体、支撑层</span></div><div><b>🤟</b><strong>单手3指</strong><span>传统构件：浏览花窗、榫卯、木构支承</span></div><div><b>🖖</b><strong>单手4指</strong><span>建筑文化：浏览地域、生活、技艺、保护</span></div><div><b>✋</b><strong>单手5指</strong><span>沉浸体验：切换清晨、黄昏、夜色</span></div><div><b>👐</b><strong>双手合计6指</strong><span>打开手势互动说明展区</span></div><div><b>👍</b><strong>拇指向上</strong><span>浏览当前展区的下一个细节或选项</span></div><div><b>👎</b><strong>拇指向下</strong><span>返回当前展区的上一个细节或选项</span></div><div><b>🤏</b><strong>拇指与食指捏合</strong><span>捏合缩小、张开放大建筑插画</span></div><div><b>↔</b><strong>手掌左右挥动</strong><span>向右挥切到下一展区，向左挥返回上一展区</span></div><div><b>✊</b><strong>握拳</strong><span>重置插画位置与缩放比例</span></div><div><b>🖐</b><strong>张开手掌停留</strong><span>保持手掌稳定，可查看当前展区操作提示</span></div></div></section>
+      </div>
+      <div class="view-footer"><span>2D ILLUSTRATION · INTERACTIVE EXHIBITION</span><span>湘西传统建筑文化数字展示</span></div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script><script src="./app.js"></script>
+</body></html>
